@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>제주대광교회</title>
+<meta name="description" content="제주대광교회 — 하나님의 영광과 평강이 충만한 역사가 있는 교회. 예배시간, 교회 소개, 부서별 사진첩, 공지·후원, 새가족 안내.">
+<meta name="theme-color" content="#1E2C3A">
+<style>
+/*
+  Three worlds considered:
+  1. A sunlit Jeju coastal stone chapel sanctuary (warm limestone #FAF6EE, deep sanctuary navy #1E2C3A, muted brass #A9823C, calm sage #4D6E62).
+  2. A church garden bulletin board (olive green felt, cork, pinned cards).
+  3. A printed weekly paper bulletin (stark white sheet with purple stripes).
+
+  Chosen: (1) Sunlit Jeju coastal stone chapel sanctuary — calm, dignified, warm, unmistakably Jeju Daekwang Presbyterian Church.
+  Ground is warm limestone (#FAF6EE; dark mode #121820). Display font Hahmlet, reading font Pretendard.
+*/
+:root {
+  --bg: #FAF6EE;
+  --surface: #FFFFFF;
+  --surface-soft: #F3ECE0;
+  --ink: #1E2C3A;
+  --ink-muted: #586572;
+  --accent: #A9823C;
+  --accent-soft: #F3E9D4;
+  --navy: #1E2C3A;
+  --navy-ink: #FAF6EE;
+  --sage: #4D6E62;
+  --sage-soft: #E5EFEA;
+  --line: rgba(30, 44, 58, 0.12);
+  --shadow: 0 10px 28px rgba(30, 44, 58, 0.06);
+  --radius: 18px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121820;
+    --surface: #1A232E;
+    --surface-soft: #222D3A;
+    --ink: #F2ECE1;
+    --ink-muted: #A6B2BE;
+    --accent: #CFA75E;
+    --accent-soft: rgba(207, 167, 94, 0.16);
+    --navy: #243546;
+    --navy-ink: #F7F2E8;
+    --sage: #7FB09E;
+    --sage-soft: rgba(127, 176, 158, 0.14);
+    --line: rgba(242, 236, 225, 0.12);
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+body {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+
+h1, h2, h3, .serif {
+  font-family: 'Hahmlet', 'Pretendard', Georgia, serif;
+  margin: 0;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* Top bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 246, 238, 0.9);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-name {
+  font-family: 'Hahmlet', serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.call-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 38px;
+  white-space: nowrap;
+}
+
+/* Tabs */
+.nav-tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.95);
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line);
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+}
+
+.nav-tabs-inner {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.tab-btn {
+  border: 0;
+  background: transparent;
+  padding: 8px 4px;
+  min-height: 48px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+}
+
+.tab-btn:active {
+  transform: scale(0.96);
+}
+
+.tab-btn.active {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.tab-btn .glyph {
+  width: 20px;
+  height: 20px;
+}
+
+/* Sections */
+.panel {
+  display: none;
+  padding-top: 20px;
+  padding-bottom: 18px;
+}
+
+.panel.active {
+  display: block;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(155deg, var(--navy) 0%, #2C4154 62%, #3D5163 100%);
+  color: var(--navy-ink);
+  border-radius: 24px;
+  padding: 28px 22px 24px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -36px;
+  top: -36px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(207, 167, 94, 0.28) 0%, rgba(207, 167, 94, 0) 70%);
+  pointer-events: none;
+}
+
+.hero-denom {
+  font-size: 12px;
+  opacity: 0.82;
+  margin-bottom: 8px;
+}
+
+.hero h1 {
+  font-size: clamp(26px, 5vw, 34px);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hero-en {
+  font-size: 13px;
+  opacity: 0.78;
+  margin-top: 4px;
+}
+
+.hero-motto {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(250, 246, 238, 0.18);
+  font-family: 'Hahmlet', serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 12px;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.hero-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+@media (min-width: 640px) {
+  .hero-actions {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.hero-btn {
+  border: 1px solid rgba(250, 246, 238, 0.25);
+  background: rgba(250, 246, 238, 0.12);
+  color: var(--navy-ink);
+  border-radius: 14px;
+  padding: 12px 10px;
+  min-height: 46px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.hero-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+/* Cards & Grids */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-top: 16px;
+}
+
+.card-title {
+  font-family: 'Hahmlet', serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: -6px;
+  margin-bottom: 12px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 720px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Verse box */
+.verse {
+  background: var(--surface-soft);
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 16px;
+}
+
+.verse-text {
+  font-family: 'Hahmlet', serif;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.verse-ref {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Schedule & lists */
+.list-clean {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.list-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.list-row:first-child {
+  padding-top: 2px;
+}
+
+.row-main {
+  min-width: 0;
+}
+
+.row-title {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.row-desc {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.row-badge {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--sage-soft);
+  color: var(--sage);
+  white-space: nowrap;
+}
+
+.row-badge.gold {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* Worship table */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  text-align: left;
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--ink-muted);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+.time-col {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Department Chips */
+.chip-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-top: 8px;
+  min-width: 0;
+}
+
+.chip-row::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+  border-radius: 999px;
+  padding: 10px 14px;
+  min-height: 42px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: var(--navy);
+  color: var(--navy-ink);
+  border-color: var(--navy);
+}
+
+/* Album grid */
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+@media (min-width: 640px) {
+  .album-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.photo-card {
+  background: var(--surface-soft);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.photo-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-meta {
+  padding: 10px;
+}
+
+.photo-caption {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.photo-date {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.photo-del {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12px;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.empty-album {
+  padding: 28px 18px;
+  text-align: center;
+  border-radius: 16px;
+  border: 1px dashed var(--line);
+  color: var(--ink-muted);
+  font-size: 14px;
+  margin-top: 14px;
+}
+
+/* Upload drawer / form */
+.form-box {
+  background: var(--surface-soft);
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.input, .select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 14px;
+  min-height: 44px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  min-height: 46px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--navy);
+  color: var(--navy-ink);
+  border-color: var(--navy);
+}
+
+.btn.accent {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Bank box */
+.bank-box {
+  background: var(--surface-soft);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bank-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.copy-hint {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+/* Role rows */
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .role-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.role-item {
+  background: var(--surface-soft);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.role-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.role-val {
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* Map SVG */
+.map-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #F4EFE4;
+  margin-top: 12px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(12px);
+  background: var(--navy);
+  color: var(--navy-ink);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 40;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.note-box {
+  font-size: 13px;
+  color: var(--ink-muted);
+  background: var(--surface-soft);
+  padding: 12px 14px;
+  border-radius: 12px;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+.people-group {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.people-group:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.people-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.people-names {
+  font-size: 14px;
+  margin-top: 3px;
+}
+
+.hidden {
+  display: none !important;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2" opacity="0.85"/>
+        <path d="M20 9v22M12 16h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-text">
+        <div class="brand-name">제주대광교회</div>
+        <div class="brand-sub">Jeju Dae Kwang Presbyterian Church</div>
+      </div>
+    </div>
+    <a class="call-chip" href="tel:01026971031">새가족 문의</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- TAB 1: HOME -->
+  <section id="panel-home" class="panel active">
+    <div class="hero">
+      <div class="hero-denom">대한예수교장로회 (한기총·한장연 가맹 · 기독총회 동북아대회)</div>
+      <h1>제주대광교회</h1>
+      <div class="hero-en">Jeju Dae Kwang Presbyterian Church</div>
+      <div class="hero-motto">“하나님의 영광과 평강이 충만한<br>역사가 있는 교회” (학 2:9)</div>
+      <div class="hero-meta">
+        <span>담임목사 박형목</span>
+        <span>제주시 애월읍 하귀로 15길 32</span>
+      </div>
+      <div class="hero-actions">
+        <button class="hero-btn primary" type="button" data-go="worship">예배시간</button>
+        <button class="hero-btn" type="button" data-go="album">부서별 사진첩</button>
+        <button class="hero-btn" type="button" data-go="notice">공지·후원</button>
+        <button class="hero-btn" type="button" data-go="visit">새가족·길안내</button>
+      </div>
+    </div>
+
+    <div class="verse">
+      <p class="verse-text">“너희는 이 세대를 본받지 말고 오직 마음을 새롭게 함으로 변화를 받아 하나님의 선하시고 기뻐하시고 온전하신 뜻이 무엇인지 분별하도록 하라”</p>
+      <div class="verse-ref">금주의 말씀 · 로마서 12:2 (2026.12.20 주보 기준)</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">다가오는 주요 일정</div>
+        <ul class="list-clean">
+          <li class="list-row">
+            <div class="row-main">
+              <div class="row-title">전성도 연말 특별기도회</div>
+              <div class="row-desc">12월 28일(월) ~ 30일(수) · 오후 8:00</div>
+            </div>
+            <span class="row-badge gold">연말</span>
+          </li>
+          <li class="list-row">
+            <div class="row-main">
+              <div class="row-title">송구영신 예배</div>
+              <div class="row-desc">12월 31일(목) · 오후 11:00 [오케스트라]</div>
+            </div>
+            <span class="row-badge">12/31</span>
+          </li>
+          <li class="list-row">
+            <div class="row-main">
+              <div class="row-title">신년 감사 주일</div>
+              <div class="row-desc">2027년 1월 3일(일) · 제직 임명식 / 오후 낭송회</div>
+            </div>
+            <span class="row-badge">1/3</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">처음 오시나요?</div>
+        <p style="margin:0; font-size:14px; color:var(--ink-muted);">
+          하나님께서는 당신을 사랑하십니다. 주일대예배(오전 11시)와 주일오후예배(오후 1시 30분) 등 언제든 편하게 찾아오셔요.
+        </p>
+        <div class="btn-row">
+          <a class="btn accent" href="tel:01026971031">원미순 전도사 연결</a>
+          <button class="btn" type="button" data-go="visit">오시는 길</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: WORSHIP & CHURCH -->
+  <section id="panel-worship" class="panel">
+    <div class="card">
+      <div class="card-title">예배시간 안내</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>요일</th>
+              <th>예배 구분</th>
+              <th>시간</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>일요일</td><td>주일대예배</td><td class="time-col">11:00</td></tr>
+            <tr><td>일요일</td><td>주일오후예배</td><td class="time-col">13:30</td></tr>
+            <tr><td>일요일</td><td>주일학교예배</td><td class="time-col">09:00</td></tr>
+            <tr><td>일요일</td><td>학생 / 청년예배</td><td class="time-col">13:30</td></tr>
+            <tr><td>수요일</td><td>수요저녁예배</td><td class="time-col">20:00</td></tr>
+            <tr><td>금요일</td><td>소그룹모임</td><td class="time-col">20:00</td></tr>
+            <tr><td>화~금</td><td>새벽예배</td><td class="time-col">05:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">교구모임예배</div>
+        <div class="card-sub">오전 5:00 · 인도: 원미순 전도사</div>
+        <ul class="list-clean">
+          <li class="list-row"><div class="row-title">1교구</div><span class="row-badge gold">화요일</span></li>
+          <li class="list-row"><div class="row-title">2교구</div><span class="row-badge gold">수요일</span></li>
+          <li class="list-row"><div class="row-title">3교구</div><span class="row-badge gold">목요일</span></li>
+          <li class="list-row"><div class="row-title">연합</div><span class="row-badge">금요일</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">담임목사 소개</div>
+        <div class="row-title" style="font-size:17px;">박형목 목사 (Rev. Park Hyung Mork)</div>
+        <ul class="list-clean" style="margin-top:10px; font-size:13px; color:var(--ink-muted);">
+          <li style="padding:3px 0;">총회 신학대학(Th.b) · 총회 신학대학원(M.M)</li>
+          <li style="padding:3px 0;">연세대 신학대학원 (선교목회학)</li>
+          <li style="padding:3px 0;">서울 기독대학교 1급 케어복지</li>
+          <li style="padding:3px 0;">미국 Henderson C. University (목회학박사, D.min)</li>
+          <li style="padding:3px 0;">한영 신학대학교 목연원 (상담학)</li>
+          <li style="padding:3px 0; color:var(--ink); font-weight:600;">현) 제주대광교회 담임목사</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">교회를 섬기는 분들 · 성가대</div>
+      <div class="people-group">
+        <div class="people-label">협동목회자</div>
+        <div class="people-names">목사 조온자 · 전도사 원미순</div>
+      </div>
+      <div class="people-group">
+        <div class="people-label">안수집사 · 권사</div>
+        <div class="people-names">안수집사 김경수, 이병철 / 시무권사 김정선, 이영자, 정영자, 김정희, 온년숙 / 명예권사 오미영, 오천영, 가옥련, 권정순</div>
+      </div>
+      <div class="people-group">
+        <div class="people-label">성가대 (주차별)</div>
+        <div class="people-names" style="line-height:1.7;">
+          1주 학생성가대 (지휘 진홍비 · 반주 김민재)<br>
+          2주 샬롬성가대 (지휘 박성철 · 반주 한선희)<br>
+          3주 이레성가대 (지휘 정경진 · 반주 진홍비)<br>
+          4주 아이네오찬율단 (지휘 정경진 · 반주 진홍비)<br>
+          5주 에이레네오케스트라 (지휘 진홍비 · 반주 김아영)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: DEPARTMENT ALBUM -->
+  <section id="panel-album" class="panel">
+    <div class="card">
+      <div class="card-title">부서별 사진첩</div>
+      <div class="card-sub">부서를 선택해서 활동 사진과 기록을 모아 보고, 부서장이 직접 사진을 올릴 수 있어요.</div>
+
+      <div class="role-grid" style="margin-bottom:14px;">
+        <div class="role-item">
+          <div class="role-label">전체 관리자</div>
+          <div class="role-val" style="color:var(--ink-muted); font-weight:500;">(담당자 미정)</div>
+        </div>
+        <div class="role-item">
+          <div class="role-label">부서 관리자</div>
+          <div class="role-val">각 부서장</div>
+        </div>
+        <div class="role-item">
+          <div class="role-label">일반 방문자</div>
+          <div class="role-val">누구나 열람 가능</div>
+        </div>
+      </div>
+
+      <div class="chip-row" id="deptChips"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:16px;">
+        <div>
+          <div class="row-title" id="deptTitle">주일학교</div>
+          <div class="row-desc" id="deptDesc">아이들의 예배, 활동, 성경학교 사진첩</div>
+        </div>
+        <button class="btn primary" type="button" id="toggleUploadBtn">사진 올리기</button>
+      </div>
+
+      <div id="uploadForm" class="form-box hidden">
+        <div style="font-size:14px; font-weight:700;">부서장 사진 등록 (이 브라우저에만 저장)</div>
+        <input id="photoFile" class="input" type="file" accept="image/*">
+        <input id="photoCaption" class="input" type="text" placeholder="예: 2026 성탄절 발표회 연습" maxlength="60">
+        <input id="photoDate" class="input" type="date">
+        <div class="btn-row" style="margin-top:4px;">
+          <button class="btn primary" type="button" id="savePhotoBtn">사진첩에 올리기</button>
+          <button class="btn" type="button" id="cancelUploadBtn">닫기</button>
+        </div>
+      </div>
+
+      <div id="albumContainer"></div>
+
+      <div class="note-box">
+        이 화면은 시안 홈페이지예요. 여기서 올린 사진은 지금 보는 기기의 이 브라우저에만 저장되며 다른 기기나 다른 방문자에게는 보이지 않아요. 여러 성도가 함께 사진을 나누려면 부서장 계정별 로그인·사진 업로드 서버를 별도로 연결하면 안전해요.
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: NOTICE & OFFERING -->
+  <section id="panel-notice" class="panel">
+    <div class="card">
+      <div class="card-title">후원금 · 온라인 헌금 안내</div>
+      <div class="card-sub">후원금 및 온라인 헌금 입금 계좌입니다.</div>
+      <div class="bank-box">
+        <div>
+          <div style="font-size:13px; color:var(--ink-muted); font-weight:600;">우체국 · 예금주 제주대광교회</div>
+          <div class="bank-num">100-0002-73296</div>
+        </div>
+        <div class="copy-hint">길게 눌러 복사</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">교회 공지사항</div>
+      <div class="card-sub">2026.12.20 주보 및 12월 일정표 기준</div>
+      <ul class="list-clean">
+        <li class="list-row">
+          <div class="row-main">
+            <div class="row-title">전성도 연말 특별기도회</div>
+            <div class="row-desc">12월 28일(월) ~ 30일(수) 오후 8:00</div>
+          </div>
+          <span class="row-badge gold">중요</span>
+        </li>
+        <li class="list-row">
+          <div class="row-main">
+            <div class="row-title">송구영신 예배</div>
+            <div class="row-desc">12월 31일(목) 오후 11:00 (오케스트라 함께)</div>
+          </div>
+          <span class="row-badge">12/31</span>
+        </li>
+        <li class="list-row">
+          <div class="row-main">
+            <div class="row-title">2027 신년 감사 주일 &amp; 편지 낭송회</div>
+            <div class="row-desc">1월 3일(일) 제직 임명식 / 오후 예배 전성도 편지·서원의 글 낭송회 (사본과 함께 전도사님께 접수)</div>
+          </div>
+          <span class="row-badge">1/3</span>
+        </li>
+        <li class="list-row">
+          <div class="row-main">
+            <div class="row-title">금주 중보기도 대상</div>
+            <div class="row-desc">주일학교를 위해 함께 기도해 주세요.</div>
+          </div>
+        </li>
+        <li class="list-row">
+          <div class="row-main">
+            <div class="row-title">전체 관리자 안내</div>
+            <div class="row-desc">담당자 미정 (추후 확정 시 업데이트 예정)</div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="btn-row" style="margin-top:16px;">
+        <a class="btn" href="tel:0647132109">새 주보·공지 업데이트 문의 (교회 064-713-2109)</a>
+      </div>
+    </div>
+
+    <div class="note-box">
+      성도님들의 개인정보 보호를 위해 주보 속 헌금 명단과 생일 명단은 공개 홈페이지 시안에서 제외했어요.
+    </div>
+  </section>
+
+  <!-- TAB 5: NEWCOMERS & DIRECTIONS -->
+  <section id="panel-visit" class="panel">
+    <div class="card">
+      <div class="card-title">새가족 안내</div>
+      <div class="card-sub">처음 방문하시는 분은 편하게 연락 주세요. 반갑게 맞이할게요.</div>
+      <div class="bank-box">
+        <div>
+          <div style="font-size:13px; color:var(--ink-muted); font-weight:600;">새가족 담당자</div>
+          <div style="font-size:17px; font-weight:700; margin-top:2px;">원미순 전도사</div>
+          <div style="font-family:'JetBrains Mono', monospace; font-size:15px; margin-top:2px;">010-2697-1031</div>
+        </div>
+        <a class="btn accent" href="tel:01026971031">전화 연결</a>
+      </div>
+      <div class="note-box">
+        외부 공개 전에는 원미순 전도사님의 연락처 게시 동의를 꼭 확인해 주세요.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">오시는 길 · 연락처</div>
+      <div class="row-title" style="font-size:15px;">(63052) 제주특별자치도 제주시 애월읍 하귀로 15길 32</div>
+      <div class="row-desc" style="margin-top:6px;">
+        교회 064-713-2109 · 사택 064-713-7698 · Fax 064-713-2109
+      </div>
+      <div class="btn-row">
+        <a class="btn primary" href="tel:0647132109">교회 전화 걸기</a>
+      </div>
+      <div class="copy-hint" style="margin-top:8px;">주소를 길게 눌러 복사하실 수 있어요.</div>
+
+      <div class="map-frame">
+        <svg viewBox="0 0 600 320" width="100%" style="display:block;" role="img" aria-label="제주대광교회 하귀 인근 약도">
+          <rect width="600" height="320" fill="#F2ECE0"/>
+          <!-- Roads -->
+          <path d="M0 245 L600 245" stroke="#DFC48F" stroke-width="26"/>
+          <path d="M165 0 L165 320" stroke="#DFC48F" stroke-width="20"/>
+          <path d="M325 0 L325 320" stroke="#FFFFFF" stroke-width="16"/>
+          <path d="M325 145 L495 145" stroke="#FFFFFF" stroke-width="12"/>
+          <path d="M165 100 L325 100" stroke="#FFFFFF" stroke-width="10"/>
+          <!-- Road labels -->
+          <text x="455" y="250" font-size="13" fill="#586572" font-weight="600">일주서로</text>
+          <text x="120" y="250" font-size="13" fill="#586572" font-weight="700">하귀오거리</text>
+          <!-- Landmarks -->
+          <rect x="64" y="136" width="84" height="44" rx="8" fill="#E3EAE6" stroke="#4D6E62" stroke-width="1.5"/>
+          <text x="106" y="155" font-size="11" text-anchor="middle" fill="#1E2C3A" font-weight="600">하귀농협</text>
+          <text x="106" y="170" font-size="11" text-anchor="middle" fill="#1E2C3A" font-weight="600">하나로마트</text>
+
+          <rect x="208" y="206" width="96" height="28" rx="7" fill="#FFFFFF" stroke="#B9C2CA" stroke-width="1.5"/>
+          <text x="256" y="224" font-size="11" text-anchor="middle" fill="#1E2C3A" font-weight="600">다이소 제주하귀점</text>
+
+          <circle cx="292" cy="186" r="5" fill="#7D8B97"/>
+          <text x="242" y="182" font-size="11" fill="#586572" font-weight="600">흑돼지가 노는집</text>
+
+          <circle cx="385" cy="164" r="5" fill="#7D8B97"/>
+          <text x="396" y="168" font-size="11" fill="#586572" font-weight="600">현대빌라</text>
+
+          <!-- Church pin -->
+          <rect x="355" y="76" width="142" height="52" rx="14" fill="#1E2C3A"/>
+          <text x="426" y="99" font-size="14" text-anchor="middle" fill="#FAF6EE" font-weight="700">제주대광교회</text>
+          <text x="426" y="116" font-size="10" text-anchor="middle" fill="#CFA75E">하귀로 15길 32</text>
+          <path d="M402 128 L402 145" stroke="#1E2C3A" stroke-width="3"/>
+          <circle cx="402" cy="145" r="5" fill="#A9823C"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="glyph-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="glyph-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="glyph-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor"/><path d="m4 17 5-5 4 4 2.5-2.5L20 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="glyph-megaphone" viewBox="0 0 24 24"><path d="M3 10v4h3l6 4V6L6 10H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="glyph-map-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<nav class="nav-tabs" aria-label="메뉴">
+  <div class="nav-tabs-inner">
+    <button class="tab-btn active" type="button" data-tab="home">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg>
+      <span>홈</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="worship">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-clock"></use></svg>
+      <span>예배·소개</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="album">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-image"></use></svg>
+      <span>사진첩</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="notice">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-megaphone"></use></svg>
+      <span>공지·후원</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="visit">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
+      <span>새가족·길</span>
+    </button>
+  </div>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Safe storage: browsers with storage blocked (private mode, embedded webviews) fall back to in-memory storage instead of breaking the page.
+function makeStore(getReal) {
+  let real = null;
+  try {
+    real = getReal();
+    const t = '__jdg_probe__';
+    real.setItem(t, '1');
+    real.removeItem(t);
+  } catch (e) {
+    real = null;
+  }
+  if (real) return real;
+  const mem = new Map();
+  return {
+    get length() { return mem.size; },
+    key(i) { return Array.from(mem.keys())[i] ?? null; },
+    getItem(k) { return mem.has(k) ? mem.get(k) : null; },
+    setItem(k, v) { mem.set(k, String(v)); },
+    removeItem(k) { mem.delete(k); }
+  };
+}
+const LS = makeStore(() => window.localStorage);
+const SS = makeStore(() => window.sessionStorage);
+
+const DEPTS = [
+  { id: 'sunday-school', name: '주일학교', desc: '아이들의 예배, 활동, 성경학교 사진첩' },
+  { id: 'youth', name: '학생청년부', desc: '학생회·청년회 예배와 모임, 수련회 사진첩' },
+  { id: 'men', name: '남선교회', desc: '선교·친교·봉사 활동 사진첩' },
+  { id: 'women', name: '여선교회', desc: '섬김·봉사·모임 활동 사진첩' },
+  { id: 'choir', name: '성가찬양', desc: '학생·샬롬·이레성가대, 아이네오찬율단, 오케스트라' },
+  { id: 'events', name: '행사활동', desc: '성탄절 발표회, 특별기도회, 교회 주요 행사' }
+];
+
+let activeDept = SS.getItem('jdg_dept') || 'sunday-school';
+const toastEl = document.getElementById('toast');
+let toastTimer = null;
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById('panel-' + name);
+  const btn = document.querySelector(`.tab-btn[data-tab="${name}"]`);
+  if (panel) panel.classList.add('active');
+  if (btn) btn.classList.add('active');
+  SS.setItem('jdg_tab', name);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+document.querySelectorAll('[data-go]').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.go));
+});
+
+function renderDeptChips() {
+  const row = document.getElementById('deptChips');
+  row.innerHTML = '';
+  DEPTS.forEach(d => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (d.id === activeDept ? ' active' : '');
+    b.textContent = d.name;
+    b.addEventListener('click', () => {
+      activeDept = d.id;
+      SS.setItem('jdg_dept', activeDept);
+      renderDeptChips();
+      renderAlbum();
+    });
+    row.appendChild(b);
+  });
+}
+
+function getDeptPhotos(deptId) {
+  const items = [];
+  const prefix = `photo.${deptId}.`;
+  for (let i = 0; i < LS.length; i++) {
+    const k = LS.key(i);
+    if (k && k.startsWith(prefix)) {
+      try {
+        const obj = JSON.parse(LS.getItem(k));
+        if (obj && obj.img) items.push({ key: k, ...obj });
+      } catch {}
+    }
+  }
+  items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  return items;
+}
+
+function renderAlbum() {
+  const dept = DEPTS.find(d => d.id === activeDept) || DEPTS[0];
+  document.getElementById('deptTitle').textContent = dept.name;
+  document.getElementById('deptDesc').textContent = dept.desc;
+  const container = document.getElementById('albumContainer');
+  const photos = getDeptPhotos(dept.id);
+
+  if (!photos.length) {
+    container.innerHTML = `<div class="empty-album">아직 ${dept.name} 사진이 없어요.<br>위 <strong>사진 올리기</strong> 버튼으로 첫 활동을 남겨 보셔요.</div>`;
+    return;
+  }
+
+  const grid = document.createElement('div');
+  grid.className = 'album-grid';
+  photos.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'photo-card';
+    const img = document.createElement('img');
+    img.src = p.img;
+    img.alt = p.caption || dept.name;
+    const meta = document.createElement('div');
+    meta.className = 'photo-meta';
+    const cap = document.createElement('div');
+    cap.className = 'photo-caption';
+    cap.textContent = p.caption || '제목 없음';
+    const dt = document.createElement('div');
+    dt.className = 'photo-date';
+    const dSpan = document.createElement('span');
+    dSpan.textContent = p.date || '';
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'photo-del';
+    del.textContent = '삭제';
+    del.addEventListener('click', () => {
+      LS.removeItem(p.key);
+      renderAlbum();
+      showToast('사진을 삭제했어요');
+    });
+    dt.appendChild(dSpan);
+    dt.appendChild(del);
+    meta.appendChild(cap);
+    meta.appendChild(dt);
+    card.appendChild(img);
+    card.appendChild(meta);
+    grid.appendChild(card);
+  });
+  container.innerHTML = '';
+  container.appendChild(grid);
+}
+
+const uploadForm = document.getElementById('uploadForm');
+const photoDate = document.getElementById('photoDate');
+photoDate.value = new Date().toISOString().slice(0, 10);
+
+document.getElementById('toggleUploadBtn').addEventListener('click', () => {
+  uploadForm.classList.toggle('hidden');
+});
+
+document.getElementById('cancelUploadBtn').addEventListener('click', () => {
+  uploadForm.classList.add('hidden');
+});
+
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        const maxW = 900;
+        const scale = Math.min(1, maxW / img.width);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.78));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+document.getElementById('savePhotoBtn').addEventListener('click', async () => {
+  const fileInput = document.getElementById('photoFile');
+  const captionInput = document.getElementById('photoCaption');
+  const file = fileInput.files && fileInput.files[0];
+  if (!file) {
+    showToast('먼저 사진을 골라 주세요');
+    return;
+  }
+  try {
+    const dataUrl = await compressImage(file);
+    const id = Date.now().toString(36);
+    const key = `photo.${activeDept}.${id}`;
+    LS.setItem(key, JSON.stringify({
+      img: dataUrl,
+      caption: captionInput.value.trim() || '교회 활동 사진',
+      date: photoDate.value || new Date().toISOString().slice(0, 10),
+      ts: Date.now()
+    }));
+    fileInput.value = '';
+    captionInput.value = '';
+    uploadForm.classList.add('hidden');
+    renderAlbum();
+    showToast('사진첩에 올라갔어요!');
+  } catch {
+    showToast('사진을 저장하지 못했어요');
+  }
+});
+
+// Init
+const savedTab = SS.getItem('jdg_tab');
+if (savedTab) switchTab(savedTab);
+renderDeptChips();
+renderAlbum();
+</script>
+</body>
+</html>
